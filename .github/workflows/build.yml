@@ -1,0 +1,24 @@
+name: Build SinSMP Plugin
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+      - name: Organize Maven Folder Structure
+        run: |
+          mkdir -p src/main/resources src/main/java/com/sinsmp
+          mv -f plugin.yml src/main/resources/ 2>/dev/null || true
+          mv -f SinType.java SinSMP.java SinCommand.java SinListener.java src/main/java/com/sinsmp/ 2>/dev/null || true
+      - name: Build with Maven
+        run: mvn -B package --file pom.xml
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: SinSMP-Plugin
+          path: target/SinSMP-1.0.0.jar
