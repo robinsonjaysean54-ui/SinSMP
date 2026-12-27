@@ -1,0 +1,14 @@
+name: SinSMP
+version: 1.0.0
+main: com.sinsmp.SinSMP
+api-version: '1.21'
+description: Seven Deadly Sins Class SMP Plugin
+commands:
+  sin:
+    description: Manage Sin classes
+    usage: /sin class set <player> <sin>
+    permission: sinsmp.admin
+permissions:
+  sinsmp.admin:
+    description: Allows setting player Sin classes
+    default: op
